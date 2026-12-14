@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Richard Kanda Bile, former technical founder. I design and build AI systems that run in production.">
+<title>Richard Kanda Bile · Former technical founder, applied AI</title>
+<style>
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:#fff;color:#0a0a0a;font:16px/1.6 "Helvetica Neue",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  .page{max-width:1080px;margin:0 auto;padding:64px 28px 120px}
+  .red{color:#e30613}
+
+  /* header */
+  .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#e30613}
+  h1{font-size:88px;font-weight:800;line-height:1;letter-spacing:-.025em;margin:12px 0 18px}
+  .tagline{max-width:760px;font-size:21px;line-height:1.45;margin:0 0 18px}
+  .links{font-size:14px;color:#555;display:flex;gap:20px;flex-wrap:wrap;padding-bottom:8px}
+
+  /* sections */
+  h2.first{border-top:0;padding-top:0}
+  h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;margin:64px 0 0;padding-top:12px;border-top:3px solid #0a0a0a}
+  .proj{border-top:1px solid #0a0a0a;padding-top:24px;margin-top:28px}
+  .proj:first-of-type{border-top:0}
+  a{color:#0b57d0;text-decoration:underline;text-underline-offset:2px}
+  a:hover{color:#e30613}
+  .entity{font-size:19px;font-weight:700;margin-top:4px}
+  .entity span{font-weight:400;color:#555;font-size:15px}
+  .proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
+  .proj-head h3{margin:0;font-size:34px;font-weight:800;letter-spacing:-.01em}
+  .role{font-size:14px;color:#555}
+  .summary{font-size:19px;line-height:1.5;margin:14px 0 24px;max-width:860px}
+
+  /* story rows */
+  .story{display:grid;grid-template-columns:190px 1fr;margin:0}
+  .story dt{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#e30613;padding:16px 16px 16px 0;border-top:1px solid #e5e5e5}
+  .story dd{margin:0;padding:14px 0 16px;border-top:1px solid #e5e5e5}
+  .story dd p{margin:0 0 8px}
+  .k{font-weight:700}
+
+  /* how it works : numbered rows, no arrows */
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{display:grid;grid-template-columns:46px 200px 1fr;gap:0 14px;padding:9px 0;border-bottom:1px solid #f0f0f0;counter-increment:s}
+  .steps li:last-child{border-bottom:0}
+  .steps li::before{content:counter(s,decimal-leading-zero);font-weight:800;font-size:20px;line-height:1.2;color:#e30613}
+  .steps b{font-weight:700}
+  .note{margin-top:12px;font-size:15px;color:#333}
+
+  .prose{max-width:800px;font-size:18px;line-height:1.65;margin-top:22px}
+  .prose p{margin:0 0 14px}
+  .todo{background:#fde68a;color:#3b2f00;border-radius:3px;padding:0 4px}
+  footer{margin-top:80px;font-size:13px;color:#777;border-top:1px solid #0a0a0a;padding-top:14px}
+
+  @media (max-width:760px){
+    h1{font-size:54px}
+    .story{grid-template-columns:1fr}
+    .story dt{padding-bottom:0}
+    .story dd{border-top:0}
+    .steps li{grid-template-columns:40px 1fr}
+    .steps li span{grid-column:2}
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <header>
+    <div class="kicker">Former technical founder · Applied AI</div>
+    <h1>Richard Kanda Bile</h1>
+    <p class="tagline">I design and build AI systems that run in production, fit the way people actually work, and back every output with proof.</p>
+    <div class="links"><span>Lausanne and Basel, Switzerland</span><span>Swiss citizen</span><a href="mailto:richard.kandabile@gmail.com">richard.kandabile@gmail.com</a><a href="https://www.linkedin.com/in/richard-kanda-bile/">LinkedIn</a></div>
+  </header>
+
+  <h2 class="first">Recent work</h2>
+
+  <article class="proj">
+    <div class="proj-head">
+      <h3>Technical Founder</h3>
+    </div>
+    <div class="entity">Obsidian Regulatory Intelligence <span>· 2026 · <a href="https://obsidianri.com" target="_blank" rel="noopener">obsidianri.com</a></span>
+    </div>
+    <p class="summary">A global regulatory engine: it collects and keeps up to date the regulations of every jurisdiction, detects official news worldwide, and turns both into a regulatory intelligence environment for teams of any size.</p>
+    <dl class="story">
+      <dt>Architecture</dt>
+      <dd>
+        <ol class="steps">
+          <li><b>Map sources</b><span>Agents map each jurisdiction's official sources and how to read each one: API, feed, web page, PDF or scan.</span></li>
+          <li><b>Extract</b><span>Each regulation becomes structured elements tied to its official source.</span></li>
+          <li><b>Identify requirements</b><span>The obligations a text places on a company are extracted as requirements.</span></li>
+          <li><b>Classify and reconcile</b><span>Extended classification by jurisdiction, industry and topic; topics are reconciled across jurisdictions so one subject means the same thing everywhere.</span></li>
+          <li><b>Detect news</b><span>Official news is detected worldwide, reconciled with the regulations it changes, and its impact measured for each client.</span></li>
+          <li><b>Verify, then write</b><span>An agent checks each record against primary sources inside deterministic guards; only validated writers touch the database.</span></li>
+          <li><b>Serve</b><span>Web app, MCP server and enterprise API, so clients query the data from their own AI tools.</span></li>
+        </ol>
+      </dd>
+
+      <dt>Reliability</dt>
+      <dd>No command goes live before passing a golden set checked against primary sources: recall of 0.90 or more and zero false writes. To get there, I test 10 to 20 configurations per command (prompts, sub-tasks, verifier models) and keep the best.</dd>
+
+      <dt>Models and cost</dt>
+      <dd>Each step uses the model that its measured accuracy, latency and cost justify: low-cost models for triage, Claude Sonnet for verification. The platform runs on one $112/month server; checking 570 client watches costs about $2 of model a week.</dd>
+
+      <dt>With clients</dt>
+      <dd>Collaboration requests from global corporations, Fortune 500 included (an RFP, an RFI). I built demos on their real perimeters; for one, I brought the share of wrong facts on screen from about 8% to about 1% in a day.</dd>
+
+      <dt>Engineering</dt>
+      <dd>Built alone with Claude Code, Codex and Cursor agents under written engineering rules and a deploy gate: 1,835 commits in seven months.</dd>
+    </dl>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <h3>Technical Founder</h3>
+    </div>
+    <div class="entity">Onima · Project Radar <span>· 2026 · <a href="https://onima.ch" target="_blank" rel="noopener">onima.ch</a></span>
+    </div>
+    <p class="summary">Reads every new document published by Swiss official sources (municipalities, cantons, gazettes, public procurement) in three languages and tells each construction trade where the business opportunities are, with the proof and the official link.</p>
+    <dl class="story">
+      <dt>Architecture</dt>
+      <dd>
+        <ol class="steps">
+          <li><b>Collect once</b><span>Each document has one identity and is never read twice without new information.</span></li>
+          <li><b>Extract</b><span>PDFs, scans and script-rendered pages.</span></li>
+          <li><b>Classify</b><span>A low-cost model answers closed questions in one JSON request per document.</span></li>
+          <li><b>Validate per trade</b><span>Claude Haiku tests each trade hypothesis against the text.</span></li>
+          <li><b>Proof gate</b><span>A deterministic check of the verbatim quote: no quote, no opportunity.</span></li>
+          <li><b>Group stages</b><span>Agenda, permit, budget and tender of one project become one line.</span></li>
+        </ol>
+      </dd>
+
+      <dt>Reliability</dt>
+      <dd>Validated on a hand-picked pilot set, a development set and a sealed holdout before any spending limit was set.</dd>
+
+      <dt>Cost</dt>
+      <dd>A full weekly pass (5,527 feeds, 2,314 documents, 1,605 opportunities) costs $7 of models: about $0.90 a day.</dd>
+
+      <dt>Delivery</dt>
+      <dd>Current version rebuilt from scratch in seven weeks; it runs on its own every week.</dd>
+    </dl>
+  </article>
+
+  <article class="proj">
+    <div class="proj-head">
+      <h3>Full Stack Developer, AI Solution Architect</h3>
+    </div>
+    <div class="entity">Square Commodities (SquareCo) <span>· 2021 to present</span>
+    </div>
+    <p class="summary">Renewable fuels market intelligence firm (demand and regulation), acquired by <a href="https://www.fgenexanteca.com" target="_blank" rel="noopener">FGE NexantECA</a> in August 2026. I joined as a data scientist and held the CTO role until the exit.</p>
+    <dl class="story">
+      <dt>Forecasting</dt>
+      <dd>Built the environment the analysts use to forecast short-term renewable fuel demand in the 40 largest markets, from data ingestion to automated reports.</dd>
+
+      <dt>Built around users</dt>
+      <dd>The analysts wanted to stay in Excel. I built the whole system on top of their Excel files instead of forcing a new tool on them.</dd>
+
+      <dt>Integration</dt>
+      <dd>Since the acquisition, sole owner of the migration of SquareCo's IT into the FGE NexantECA group (servers, web applications, AI processes, data pipelines), working with the teams involved.</dd>
+
+      <dt>Security</dt>
+      <dd>Hardened the security of the company's infrastructure.</dd>
+    </dl>
+  </article>
+
+  <h2>About</h2>
+  <div class="prose">
+    <p>Former technical founder, self-taught engineer. Code has always been my passion: I started with web development during my business and economics studies, and Python was already my main language when I became a teaching assistant for a Python course in the third year of my bachelor's. I later added a master's in finance at HEC Lausanne (data and programming track). In 2026, alongside my role at SquareCo, I founded and built two agentic platforms on my own. I adapt to what the mission needs, never the mission to my way of working.</p>
+  </div>
+
+  <h2>Why I'm here</h2>
+  <div class="prose">
+    <p>We are living through one of the greatest revolutions of our lifetime. I want to be an actor in it, not a spectator, and help people trust the AI systems they rely on.</p>
+  </div>
+
+  <h2>Outside work</h2>
+  <div class="prose">
+    <p>Mostly padel and kitesurfing. And I could not live in a world without cheese: thank God I was born in Switzerland.</p>
+  </div>
+
+  <footer>Figures measured on the production systems, December 2026.</footer>
+</div>
+</body>
+</html>
