@@ -3,62 +3,133 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Richard Kanda Bile, former technical founder. I design and build AI systems that run in production.">
-<title>Richard Kanda Bile · Former technical founder, applied AI</title>
+<meta name="description" content="Richard Kanda Bile, technical founder. I design and build AI systems that run in production.">
+<title>Richard Kanda Bile · Technical founder, applied AI</title>
+<script>document.documentElement.className="js"</script>
 <style>
   *{box-sizing:border-box}
   html{scroll-behavior:smooth}
   body{margin:0;background:#fff;color:#0a0a0a;font:16px/1.6 "Helvetica Neue",Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+  a{color:#0b57d0;text-decoration:underline;text-underline-offset:2px}
+  a:hover{color:#e30613}
   .page{max-width:1080px;margin:0 auto;padding:64px 28px 120px}
-  .red{color:#e30613}
 
   /* header */
   .kicker{font-size:13px;letter-spacing:.16em;text-transform:uppercase;font-weight:700;color:#e30613}
   h1{font-size:88px;font-weight:800;line-height:1;letter-spacing:-.025em;margin:12px 0 18px}
   .tagline{max-width:760px;font-size:21px;line-height:1.45;margin:0 0 18px}
-  .links{font-size:14px;color:#555;display:flex;gap:20px;flex-wrap:wrap;padding-bottom:8px}
+  .links{font-size:14px;color:#555;display:flex;gap:20px;flex-wrap:wrap}
 
   /* sections */
-  h2.first{border-top:0;padding-top:0}
   h2{font-size:15px;letter-spacing:.16em;text-transform:uppercase;margin:64px 0 0;padding-top:12px;border-top:3px solid #0a0a0a}
-  .proj{border-top:1px solid #0a0a0a;padding-top:24px;margin-top:28px}
-  .proj:first-of-type{border-top:0}
-  a{color:#0b57d0;text-decoration:underline;text-underline-offset:2px}
-  a:hover{color:#e30613}
-  .entity{font-size:19px;font-weight:700;margin-top:4px}
-  .entity span{font-weight:400;color:#555;font-size:15px}
-  .proj-head{display:flex;justify-content:space-between;align-items:baseline;gap:16px;flex-wrap:wrap}
-  .proj-head h3{margin:0;font-size:34px;font-weight:800;letter-spacing:-.01em}
-  .role{font-size:14px;color:#555}
-  .summary{font-size:19px;line-height:1.5;margin:14px 0 24px;max-width:860px}
-
-  /* story rows */
-  .story{display:grid;grid-template-columns:190px 1fr;margin:0}
-  .story dt{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#e30613;padding:16px 16px 16px 0;border-top:1px solid #e5e5e5}
-  .story dd{margin:0;padding:14px 0 16px;border-top:1px solid #e5e5e5}
-  .story dd p{margin:0 0 8px}
-  .k{font-weight:700}
-
-  /* how it works : numbered rows, no arrows */
-  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
-  .steps li{display:grid;grid-template-columns:46px 200px 1fr;gap:0 14px;padding:9px 0;border-bottom:1px solid #f0f0f0;counter-increment:s}
-  .steps li:last-child{border-bottom:0}
-  .steps li::before{content:counter(s,decimal-leading-zero);font-weight:800;font-size:20px;line-height:1.2;color:#e30613}
-  .steps b{font-weight:700}
-  .note{margin-top:12px;font-size:15px;color:#333}
-
+  h2.first{border-top:0;padding-top:0;margin-top:72px}
+  .hint{color:#777;font-size:14px;margin:6px 0 0}
   .prose{max-width:800px;font-size:18px;line-height:1.65;margin-top:22px}
   .prose p{margin:0 0 14px}
-  .todo{background:#fde68a;color:#3b2f00;border-radius:3px;padding:0 4px}
-  footer{margin-top:80px;font-size:13px;color:#777;border-top:1px solid #0a0a0a;padding-top:14px}
+
+  /* outside work */
+  .out{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 40px;margin-top:22px}
+  .out h3{margin:0 0 10px;font-size:22px;font-weight:800;line-height:1.2}
+  .out p{margin:0 0 12px;font-size:16px;line-height:1.55}
+  .out b{display:block;font-size:13.5px;color:#e30613}
+
+  /* thesis */
+  .thesis{margin:56px 0 0;border-top:3px solid #0a0a0a;padding-top:18px}
+  .thesis .big{font-size:42px;font-weight:800;line-height:1.1;letter-spacing:-.02em;margin:10px 0 16px;max-width:920px}
+  .thesis .sub{font-size:18px;line-height:1.6;max-width:820px;color:#222;margin:0}
+  .conds{display:grid;grid-template-columns:repeat(5,1fr);margin-top:24px;border-top:1px solid #e5e5e5}
+  .conds div{padding:12px 16px 0 0;font-size:14px;line-height:1.45;color:#333}
+  .conds b{display:block;color:#e30613;font-size:12px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px}
+  .rise{animation:rise .9s cubic-bezier(.2,.7,.2,1) both;animation-delay:var(--d,0s)}
+  @keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+  .lead3{margin:0 0 6px;color:#555;font-size:15px}
+
+  /* project */
+  .proj{border-top:1px solid #0a0a0a;padding-top:26px;margin-top:30px}
+  h2 + .hint + .proj,h2 + .proj{border-top:0}
+  .proj h3{margin:0;font-size:34px;font-weight:800;letter-spacing:-.01em}
+  .entity{font-size:19px;font-weight:700;margin-top:4px}
+  .entity span{font-weight:400;color:#555;font-size:15px}
+
+  /* depth control : the lateral funnel */
+  .depth{display:flex;gap:0;margin:22px 0 0;border-bottom:1px solid #e5e5e5;position:relative}
+  .depth button{flex:0 0 auto;border:0;background:none;font:inherit;font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;
+    color:#aaa;padding:10px 22px 12px 0;cursor:pointer;display:flex;align-items:center;gap:10px;transition:color .3s}
+  .depth button .g{display:inline-flex;gap:3px;align-items:flex-end}
+  .depth button .g i{display:block;width:5px;background:#ddd;transition:background .3s}
+  .depth button .g i:nth-child(1){height:6px}.depth button .g i:nth-child(2){height:10px}.depth button .g i:nth-child(3){height:14px}
+  .depth button.on{color:#0a0a0a}
+  .depth button.on .g i.f,.depth button:hover .g i.f{background:#e30613}
+  .depth button:hover{color:#0a0a0a}
+  .depth .bar{position:absolute;left:0;bottom:-1px;height:3px;background:#e30613;transition:left .55s cubic-bezier(.65,0,.35,1),width .55s cubic-bezier(.65,0,.35,1)}
+
+  /* without JavaScript, both depths are simply shown one after the other */
+  html:not(.js) .depth,html:not(.js) .nav{display:none}
+  .lvl{position:relative;padding:22px 2px 6px}
+  .lab{margin:0 0 12px;font-size:13px;letter-spacing:.08em;text-transform:uppercase}
+  .js .lab{position:absolute;width:1px;height:1px;margin:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .js .viewport{overflow:hidden;transition:height .6s cubic-bezier(.65,0,.35,1)}
+  .js .track{display:flex;align-items:flex-start;transition:transform .65s cubic-bezier(.65,0,.35,1)}
+  .js .lvl{flex:0 0 100%;min-width:100%}
+  .js .lvl .it{opacity:0;transform:translateX(26px);transition:opacity .45s ease,transform .55s cubic-bezier(.2,.7,.2,1)}
+  .js .lvl.on .it{opacity:1;transform:none;transition-delay:calc(var(--i,0) * 70ms + 180ms)}
+
+  /* level 1 */
+  .short{font-size:20px;line-height:1.55;max-width:880px;margin:0}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .chip{font-size:13px;border:1.5px solid #0a0a0a;padding:4px 11px;font-weight:600}
+
+  /* level 2 */
+  .hard{display:grid;grid-template-columns:1fr 1fr;gap:0 40px}
+  .hard .it{border-top:1px solid #e5e5e5;padding:16px 0 14px}
+  .hard h4{margin:0 0 6px;font-size:17px;line-height:1.3}
+  .hard h4 b{color:#e30613;font-weight:800;margin-right:8px}
+  .hard p{margin:0;color:#222;font-size:15.5px;line-height:1.6}
+
+  /* level 3 */
+  .story{display:grid;grid-template-columns:190px 1fr;margin:0}
+  .story dt{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#e30613;padding:14px 16px 14px 0;border-top:1px solid #e5e5e5}
+  .story dd{margin:0;padding:12px 0 14px;border-top:1px solid #e5e5e5;font-size:15.5px}
+  .steps{list-style:none;margin:0;padding:0;counter-reset:s}
+  .steps li{display:grid;grid-template-columns:42px 190px 1fr;gap:0 12px;padding:7px 0;border-bottom:1px solid #f0f0f0;counter-increment:s}
+  .steps li:last-child{border-bottom:0}
+  .steps li::before{content:counter(s,decimal-leading-zero);font-weight:800;font-size:17px;line-height:1.3;color:#e30613}
+  .k{font-weight:700}
+
+  .nav{display:flex;justify-content:space-between;align-items:center;margin-top:14px;min-height:38px}
+  .nav button{border:1.5px solid #0a0a0a;background:#fff;font:inherit;font-size:14px;font-weight:700;padding:8px 16px;cursor:pointer;transition:background .2s,color .2s,opacity .3s}
+  .nav button:hover{background:#0a0a0a;color:#fff}
+  .nav .next{background:#0a0a0a;color:#fff}
+  .nav .next:hover{background:#e30613;border-color:#e30613}
+  .nav button[hidden]{display:inline-block;visibility:hidden}
+
+  /* conclusion of each experience */
+  .take{display:grid;grid-template-columns:190px 1fr;margin-top:22px;border-top:3px solid #e30613;padding-top:14px}
+  .take span{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:700;color:#e30613;padding:4px 16px 0 0}
+  .take p{margin:0;font-size:18px;line-height:1.5;max-width:800px}
 
   @media (max-width:760px){
+    .take{grid-template-columns:1fr;gap:6px}
+    .out{grid-template-columns:1fr}
     h1{font-size:54px}
+    .thesis .big{font-size:30px}
+    .conds{grid-template-columns:1fr 1fr}
+    .hard{grid-template-columns:1fr}
     .story{grid-template-columns:1fr}
     .story dt{padding-bottom:0}
     .story dd{border-top:0}
-    .steps li{grid-template-columns:40px 1fr}
+    .steps li{grid-template-columns:36px 1fr}
     .steps li span{grid-column:2}
+    .depth button{padding-right:14px;font-size:11.5px}
+  }
+  @media (prefers-reduced-motion:reduce){.js .viewport,.js .track,.js .lvl .it,.depth .bar{transition:none !important}.rise{animation:none}}
+  @media print{
+    .js .viewport{height:auto !important;overflow:visible}
+    .js .track{display:block;transform:none !important}
+    .js .lvl .it{opacity:1;transform:none}
+    .js .lab{position:static;width:auto;height:auto;margin:0 0 12px;clip-path:none}
+    .js .depth,.js .nav,.hint{display:none !important}
+    .rise{animation:none}
   }
 </style>
 </head>
@@ -66,118 +137,212 @@
 <div class="page">
 
   <header>
-    <div class="kicker">Former technical founder · Applied AI</div>
+    <div class="kicker">Technical founder · Applied AI</div>
     <h1>Richard Kanda Bile</h1>
-    <p class="tagline">I design and build AI systems that run in production, fit the way people actually work, and back every output with proof.</p>
-    <div class="links"><span>Lausanne and Basel, Switzerland</span><span>Swiss citizen</span><a href="mailto:richard.kandabile@gmail.com">richard.kandabile@gmail.com</a><a href="https://www.linkedin.com/in/richard-kanda-bile/">LinkedIn</a></div>
+    <p class="tagline">I design and build AI systems that run in production, fit the way people work, and prove their answers.</p>
+    <div class="links"><span>Lausanne and Basel, Switzerland</span><span>Swiss citizen</span><a href="mailto:richard.kandabile@gmail.com">richard.kandabile@gmail.com</a><a href="https://www.linkedin.com/in/richard-kanda-bile/" target="_blank" rel="noopener">LinkedIn</a></div>
   </header>
 
-  <h2 class="first">Recent work</h2>
-
-  <article class="proj">
-    <div class="proj-head">
-      <h3>Technical Founder</h3>
+  <section class="thesis">
+    <div class="kicker rise">What my applied AI experiences taught me in 2026</div>
+    <p class="big rise" style="--d:.1s">The paradox of applied AI: the better the system, the less anyone notices the AI.</p>
+    <p class="sub rise" style="--d:.25s">The model is the cheap part. The real job is everything around it. The system has to deliver and fit the way people already work. They have to understand it and trust it. And it has to cost less to run than the work it replaces.</p>
+    <div class="conds">
+      <div class="rise" style="--d:.4s"><b>Right</b>Tested before release, and traced back to its source.</div>
+      <div class="rise" style="--d:.5s"><b>Understood</b>People know what it does, even when how it works is not simple.</div>
+      <div class="rise" style="--d:.6s"><b>Verifiable</b>Anyone can check an answer in seconds.</div>
+      <div class="rise" style="--d:.7s"><b>In the workflow</b>It lives in the tools people already use.</div>
+      <div class="rise" style="--d:.8s"><b>Worth it</b>It costs less to run than the work it replaces.</div>
     </div>
-    <div class="entity">Obsidian Regulatory Intelligence <span>· 2026 · <a href="https://obsidianri.com" target="_blank" rel="noopener">obsidianri.com</a></span>
-    </div>
-    <p class="summary">A global regulatory engine: it collects and keeps up to date the regulations of every jurisdiction, detects official news worldwide, and turns both into a regulatory intelligence environment for teams of any size.</p>
-    <dl class="story">
-      <dt>Architecture</dt>
-      <dd>
-        <ol class="steps">
-          <li><b>Map sources</b><span>Agents map each jurisdiction's official sources and how to read each one: API, feed, web page, PDF or scan.</span></li>
-          <li><b>Extract</b><span>Each regulation becomes structured elements tied to its official source.</span></li>
-          <li><b>Identify requirements</b><span>The obligations a text places on a company are extracted as requirements.</span></li>
-          <li><b>Classify and reconcile</b><span>Extended classification by jurisdiction, industry and topic; topics are reconciled across jurisdictions so one subject means the same thing everywhere.</span></li>
-          <li><b>Detect news</b><span>Official news is detected worldwide, reconciled with the regulations it changes, and its impact measured for each client.</span></li>
-          <li><b>Verify, then write</b><span>An agent checks each record against primary sources inside deterministic guards; only validated writers touch the database.</span></li>
-          <li><b>Serve</b><span>Web app, MCP server and enterprise API, so clients query the data from their own AI tools.</span></li>
-        </ol>
-      </dd>
+  </section>
 
-      <dt>Reliability</dt>
-      <dd>No command goes live before passing a golden set checked against primary sources: recall of 0.90 or more and zero false writes. To get there, I test 10 to 20 configurations per command (prompts, sub-tasks, verifier models) and keep the best.</dd>
+  <h2>Recent work</h2>
+  <p class="hint">Each experience has two depths. Go deeper if you want the details.</p>
 
-      <dt>Models and cost</dt>
-      <dd>Each step uses the model that its measured accuracy, latency and cost justify: low-cost models for triage, Claude Sonnet for verification. The platform runs on one $112/month server; checking 570 client watches costs about $2 of model a week.</dd>
+  <article class="proj" data-proj>
+    <h3>Technical Founder</h3>
+    <div class="entity">Obsidian Regulatory Intelligence <span>· 2026 · <a href="https://obsidianri.com" target="_blank" rel="noopener">obsidianri.com</a></span></div>
+    <div class="depth"></div>
+    <div class="viewport"><div class="track">
 
-      <dt>With clients</dt>
-      <dd>Collaboration requests from global corporations, Fortune 500 included (an RFP, an RFI). I built demos on their real perimeters; for one, I brought the share of wrong facts on screen from about 8% to about 1% in a day.</dd>
+      <section class="lvl" data-label="In short">
+        <h4 class="lab">In short</h4>
+        <p class="short it" style="--i:0">A global regulatory engine. It collects regulations worldwide, keeps them up to date and detects official news. Teams of any size get a regulatory intelligence environment built on both. I did the two sides on my own: the meetings with enterprise prospects, and the system behind them.</p>
+        <div class="chips it" style="--i:1"><span class="chip">RFP from a Fortune 500 company</span><span class="chip">Evals gate every release</span><span class="chip">Agents propose, code verifies</span></div>
+      </section>
 
-      <dt>Engineering</dt>
-      <dd>Built alone with Claude Code, Codex and Cursor agents under written engineering rules and a deploy gate: 1,835 commits in seven months.</dd>
-    </dl>
+      <section class="lvl" data-label="In depth">
+        <h4 class="lab">In depth</h4>
+        <dl class="story">
+          <dt class="it" style="--i:0">The real need</dt>
+          <dd class="it" style="--i:0">Teams ask for monitoring. When I sat with them, they wanted something narrower and harder. What changes for my products, in my countries? Can I trust it? So I rebuilt every demo on the prospect's own scope, and I kept every question asked in meetings in one place to decide what to build next.</dd>
+          <dt class="it" style="--i:1">Existing tools</dt>
+          <dd class="it" style="--i:1">Nobody has to change tools. I built AI integrations with Microsoft, Slack, Jira and ServiceNow. With the public MCP server, a team's own Claude can query the database next to its Microsoft 365 or Google Workspace connectors. There is also an enterprise API for internal systems, and digests that land in the inbox.</dd>
+          <dt class="it" style="--i:2">Trust</dt>
+          <dd class="it" style="--i:2">Prospects asked me why they shouldn't just use a chatbot. The answer became the product: every fact shows its official source and the sentence it comes from. The sources are official and public, nothing else. Automated emails go through one consent gate, and nobody gets more than one alert email a day.</dd>
+          <dt class="it" style="--i:3">Evals</dt>
+          <dd class="it" style="--i:3">One invented deadline and people stop trusting everything else. So no command goes live without passing its evaluation. I build a golden set from primary sources, compare 10 to 20 configurations in a lab, and ask for a recall of 0.90 or more with zero false writes. Agents propose, deterministic code verifies. When a Fortune 500 demo surfaced wrong facts, I fixed the flow at the root in a day.</dd>
+          <dt class="it" style="--i:4">Messy data</dt>
+          <dd class="it" style="--i:4">Every official source is its own world. Some have an API or a feed. Others are scanned gazettes, sites with bot protection, or pages only a human can open. Agents map how to read each one and write down the steps that need a person. Topics are matched across countries and languages, and each piece of news gets one identity. A team sees one change instead of ten alerts.</dd>
+          <dt class="it" style="--i:5">Cost and delivery</dt>
+          <dd class="it" style="--i:5">Each step gets its own model, chosen on measured accuracy, latency and cost. The platform runs on one server, at $112 a month. I calculate model costs from the official token tables, because the SDK's own counter overstated them by 3 to 38 times on some models. I built it with Claude Code, Codex and Cursor agents, under written rules and a deploy gate.</dd>
+        </dl>
+      </section>
+
+    </div></div>
+    <div class="nav"><button class="prev" hidden>← Back</button><button class="next">Go deeper</button></div>
+    <div class="take"><span>What I bring from it</span><p><b>Evaluation comes before the model.</b> First I define what a correct answer is, from primary sources. Then I measure every configuration against it, and nothing below the bar is released. Enterprise teams asked me if they could trust the system. This is how I answer.</p></div>
   </article>
 
-  <article class="proj">
-    <div class="proj-head">
-      <h3>Technical Founder</h3>
-    </div>
-    <div class="entity">Onima · Project Radar <span>· 2026 · <a href="https://onima.ch" target="_blank" rel="noopener">onima.ch</a></span>
-    </div>
-    <p class="summary">Reads every new document published by Swiss official sources (municipalities, cantons, gazettes, public procurement) in three languages and tells each construction trade where the business opportunities are, with the proof and the official link.</p>
-    <dl class="story">
-      <dt>Architecture</dt>
-      <dd>
-        <ol class="steps">
-          <li><b>Collect once</b><span>Each document has one identity and is never read twice without new information.</span></li>
-          <li><b>Extract</b><span>PDFs, scans and script-rendered pages.</span></li>
-          <li><b>Classify</b><span>A low-cost model answers closed questions in one JSON request per document.</span></li>
-          <li><b>Validate per trade</b><span>Claude Haiku tests each trade hypothesis against the text.</span></li>
-          <li><b>Proof gate</b><span>A deterministic check of the verbatim quote: no quote, no opportunity.</span></li>
-          <li><b>Group stages</b><span>Agenda, permit, budget and tender of one project become one line.</span></li>
-        </ol>
-      </dd>
+  <article class="proj" data-proj>
+    <h3>Technical Founder</h3>
+    <div class="entity">Onima · Project Radar <span>· 2026 · <a href="https://onima.ch" target="_blank" rel="noopener">onima.ch</a></span></div>
+    <div class="depth"></div>
+    <div class="viewport"><div class="track">
 
-      <dt>Reliability</dt>
-      <dd>Validated on a hand-picked pilot set, a development set and a sealed holdout before any spending limit was set.</dd>
+      <section class="lvl" data-label="In short">
+        <h4 class="lab">In short</h4>
+        <p class="short it" style="--i:0">Every week, Swiss municipalities, cantons, gazettes and public procurement publish in three languages. Project Radar reads what they publish and tells each construction trade where the business is, with the proof and the official link. A full weekly pass of Switzerland costs about $7 of models.</p>
+        <div class="chips it" style="--i:1"><span class="chip">Validated on a sealed holdout</span><span class="chip">No quote, no opportunity</span><span class="chip">About $0.90 a day</span></div>
+      </section>
 
-      <dt>Cost</dt>
-      <dd>A full weekly pass (5,527 feeds, 2,314 documents, 1,605 opportunities) costs $7 of models: about $0.90 a day.</dd>
+      <section class="lvl" data-label="In depth">
+        <h4 class="lab">In depth</h4>
+        <dl class="story">
+          <dt class="it" style="--i:0">The real need</dt>
+          <dd class="it" style="--i:0">A heating installer doesn't want a dashboard or a model. They want the building sites of their trade, early, with the sentence that proves it and the official link. The product never says AI, scraping or algorithm.</dd>
+          <dt class="it" style="--i:1">Existing tools</dt>
+          <dd class="it" style="--i:1">Each trade gets a morning email. There is also a web app, an API and an MCP server in production, so a company can query the opportunities from its own Claude or ChatGPT.</dd>
+          <dt class="it" style="--i:2">Trust</dt>
+          <dd class="it" style="--i:2">No quote, no opportunity. Models answer closed questions and test each trade hypothesis. Then plain code looks for the quoted sentence in the document, word for word. An uncertain line is flagged, never shown as certain. Data stays in Switzerland, and private projects are never pushed by email.</dd>
+          <dt class="it" style="--i:3">Messy data</dt>
+          <dd class="it" style="--i:3">Thousands of municipal pages, each with its own recipe. The worst failure makes no noise: a feed that returns nothing looks exactly like a quiet week. So the engine learns the rhythm of each source, and flags the ones that go quiet when they shouldn't.</dd>
+          <dt class="it" style="--i:4">Evals</dt>
+          <dd class="it" style="--i:4">Before any budget was set, I validated the system on a hand-picked pilot set, a development set and a sealed holdout. 24 judged conversations test how Claude and ChatGPT use the MCP server. Every month, a fresh control measures what the system missed and what it got wrong.</dd>
+          <dt class="it" style="--i:5">Cost and delivery</dt>
+          <dd class="it" style="--i:5">Each document is read once. A first filter works without AI, a low-cost model takes what is left, and Claude Haiku only sees the candidates. The last full pass, on 7 December 2026, went through 5,527 feeds and 2,314 documents and found 1,605 opportunities, for $7.01 of models. At four passes a month, that is about $0.90 a day. I rebuilt it all from scratch in seven weeks.</dd>
+        </dl>
+      </section>
 
-      <dt>Delivery</dt>
-      <dd>Current version rebuilt from scratch in seven weeks; it runs on its own every week.</dd>
-    </dl>
+    </div></div>
+    <div class="nav"><button class="prev" hidden>← Back</button><button class="next">Go deeper</button></div>
+    <div class="take"><span>What I bring from it</span><p><b>Architecture sets the cost, more than the price of the model.</b> Plain code does what must be exact. A small model takes the volume, and a stronger one only sees the cases worth its price. Then the system has to prove itself on data it has never seen, before anyone commits a budget.</p></div>
   </article>
 
-  <article class="proj">
-    <div class="proj-head">
-      <h3>Full Stack Developer, AI Solution Architect</h3>
-    </div>
-    <div class="entity">Square Commodities (SquareCo) <span>· 2021 to present</span>
-    </div>
-    <p class="summary">Renewable fuels market intelligence firm (demand and regulation), acquired by <a href="https://www.fgenexanteca.com" target="_blank" rel="noopener">FGE NexantECA</a> in August 2026. I joined as a data scientist and held the CTO role until the exit.</p>
-    <dl class="story">
-      <dt>Forecasting</dt>
-      <dd>Built the environment the analysts use to forecast short-term renewable fuel demand in the 40 largest markets, from data ingestion to automated reports.</dd>
+  <article class="proj" data-proj>
+    <h3>Full Stack Developer, AI Solution Architect</h3>
+    <div class="entity">Square Commodities (SquareCo) <span>· 2021 to present</span></div>
+    <div class="depth"></div>
+    <div class="viewport"><div class="track">
 
-      <dt>Built around users</dt>
-      <dd>The analysts wanted to stay in Excel. I built the whole system on top of their Excel files instead of forcing a new tool on them.</dd>
+      <section class="lvl" data-label="In short">
+        <h4 class="lab">In short</h4>
+        <p class="short it" style="--i:0">Renewable fuels market intelligence, on demand and regulation, acquired by <a href="https://www.fgenexanteca.com" target="_blank" rel="noopener">FGE NexantECA</a> in August 2026. I joined as a data scientist and held the CTO role until the exit. I built the applications and I took them to the clients myself, Fortune 500 companies included, with demos, training and support. Today I report directly to the group's CTO and COO, and I lead the integration of the company's entire IT into the group.</p>
+        <div class="chips it" style="--i:1"><span class="chip">Fortune 500 clients</span><span class="chip">Demos, training, support</span><span class="chip">CTO role until the acquisition</span></div>
+      </section>
 
-      <dt>Integration</dt>
-      <dd>Since the acquisition, sole owner of the migration of SquareCo's IT into the FGE NexantECA group (servers, web applications, AI processes, data pipelines), working with the teams involved.</dd>
+      <section class="lvl" data-label="In depth">
+        <h4 class="lab">In depth</h4>
+        <dl class="story">
+          <dt class="it" style="--i:0">Clients</dt>
+          <dd class="it" style="--i:0">Oil companies and leading agricultural traders, some of them in the Fortune 500. I showed them each new application, in person for the largest, then trained their teams and did the support. The person who built the tool was also the one who answered for it.</dd>
+          <dt class="it" style="--i:1">Users first</dt>
+          <dd class="it" style="--i:1">The analysts wanted to stay in Excel, so I didn't force a new tool on them. I built the forecasting environment for the 40 largest renewable fuel markets on top of their files. The data comes in, becomes comparable, and ends up in automated reports.</dd>
+          <dt class="it" style="--i:2">Across teams</dt>
+          <dd class="it" style="--i:2">I work on site with the analysts in Lausanne, and remotely with the development team between London and Edinburgh. Since the acquisition, I am in charge of moving every server, web application, AI process and data pipeline into the group.</dd>
+          <dt class="it" style="--i:3">Security</dt>
+          <dd class="it" style="--i:3">Cyberattacks on companies multiplied in 2026, so I hardened the security of the company's infrastructure.</dd>
+        </dl>
+      </section>
 
-      <dt>Security</dt>
-      <dd>Hardened the security of the company's infrastructure.</dd>
-    </dl>
+    </div></div>
+    <div class="nav"><button class="prev" hidden>← Back</button><button class="next">Go deeper</button></div>
+    <div class="take"><span>What I bring from it</span><p><b>I do the meeting and the build.</b> Analysts want a system that fits their files. Developers want one that holds. Clients and executives want to know what it changes for the business. I build it, and I explain it to each of them in their own terms.</p></div>
+  </article>
+
+  <h2>How I choose a model</h2>
+  <div class="prose">
+    <p>In production, my systems use models from five providers: Claude, Gemini, GPT, GLM and DeepSeek. Each step goes to the one that wins on measured accuracy, latency and cost. When a step doesn't need a model, plain code does it.</p>
+    <p>For research, design and development, I work mostly with Anthropic's best public models, Claude Opus 5.5 and Fable 5.2. A decision that shapes the whole system deserves the strongest model available.</p>
+  </div>
+
+  <h2>Before AI</h2>
+  <article class="proj" data-proj>
+    <h3>Developer and Consultant</h3>
+    <div class="entity">Elegon <span>· 2018 to 2020, during my studies</span></div>
+    <div class="depth"></div>
+    <div class="viewport"><div class="track">
+
+      <section class="lvl" data-label="In short">
+        <h4 class="lab">In short</h4>
+        <p class="short it" style="--i:0">A small digital services company that built websites. I handled both the clients and the code. The largest project was a pharmacy's website and online store, with more than 4,000 products integrated dynamically and a connection to the HCI Solutions medicines database. There was no AI to help write it.</p>
+      </section>
+
+    </div></div>
+    <div class="nav"><button class="prev" hidden>← Back</button><button class="next">Go deeper</button></div>
+    <div class="take"><span>What I bring from it</span><p><b>The hard part is the integration.</b> It was true for a pharmacy's online store. It is still true for every AI system I build.</p></div>
   </article>
 
   <h2>About</h2>
   <div class="prose">
-    <p>Former technical founder, self-taught engineer. Code has always been my passion: I started with web development during my business and economics studies, and Python was already my main language when I became a teaching assistant for a Python course in the third year of my bachelor's. I later added a master's in finance at HEC Lausanne (data and programming track). In 2026, alongside my role at SquareCo, I founded and built two agentic platforms on my own. I adapt to what the mission needs, never the mission to my way of working.</p>
-  </div>
-
-  <h2>Why I'm here</h2>
-  <div class="prose">
-    <p>We are living through one of the greatest revolutions of our lifetime. I want to be an actor in it, not a spectator, and help people trust the AI systems they rely on.</p>
+    <p><b>Self-taught engineer, and still curious.</b> Code has always been my passion. I learned it by building websites during my studies, and in the third year of my bachelor's I was a teaching assistant for a Python course. That is where I learned to make complex things simple for others.</p>
+    <p>My master's in finance at HEC Lausanne was oriented toward programming, advanced data analytics and machine learning. It gave me the technical foundations, and the language of the people who decide and pay. AI agents were not part of it, so I learned them by building. In 2026, alongside my role at SquareCo, I founded and built two agentic platforms on my own.</p>
+    <p>I like to know what happens underneath, so I check for myself. That is how I found that an SDK's own cost counter overstated spend on some models.</p>
+    <p>I am as comfortable finding the real need with a client as building the system that answers it. I adapt to the mission, I don't ask the mission to adapt to me.</p>
   </div>
 
   <h2>Outside work</h2>
-  <div class="prose">
-    <p>Mostly padel and kitesurfing. And I could not live in a world without cheese: thank God I was born in Switzerland.</p>
+  <div class="out">
+    <div>
+      <h3>Kitesurfing</h3>
+      <p><b>What I love</b>The live connection with nature, the technique, and the feeling of freedom.</p>
+      <p><b>What it gives me</b>The ability to adapt. The weather decides: when the wind changes in the middle of a session, the plan changes too. The learning never stops.</p>
+    </div>
+    <div>
+      <h3>Padel</h3>
+      <p><b>What I love</b>The creativity, and winning as a team of two.</p>
+      <p><b>What it gives me</b>Anticipation and patience. Reading my partner matters as much as reading the ball, and the right moment is worth waiting for.</p>
+    </div>
+    <div>
+      <h3>Cheese</h3>
+      <p>Living in a world without it is not an option. Thank God I was born in Switzerland.</p>
+    </div>
   </div>
 
-  <footer>Figures measured on the production systems, December 2026.</footer>
 </div>
+
+<script>
+(function(){
+  [].forEach.call(document.querySelectorAll('[data-proj]'), function(p){
+    var vp=p.querySelector('.viewport'), tr=p.querySelector('.track'), lv=[].slice.call(p.querySelectorAll('.lvl'));
+    var dep=p.querySelector('.depth'), prev=p.querySelector('.prev'), next=p.querySelector('.next'), cur=0;
+    var bar=document.createElement('span'); bar.className='bar';
+    var tabs=lv.map(function(l,i){
+      var b=document.createElement('button'); b.type='button';
+      var g='<span class="g">'+lv.map(function(_,k){return '<i'+(k<=i?' class="f"':'')+'></i>';}).join('')+'</span>';
+      b.innerHTML=g+'<span>'+l.getAttribute('data-label')+'</span>';
+      b.onclick=function(){go(i);}; dep.appendChild(b); return b;
+    });
+    dep.appendChild(bar);
+    if(lv.length<2){ dep.style.display='none'; p.querySelector('.nav').style.display='none'; }
+    function fit(){ vp.style.height=lv[cur].offsetHeight+'px'; }
+    function go(i){
+      cur=Math.max(0,Math.min(lv.length-1,i));
+      tr.style.transform='translateX('+(-100*cur)+'%)';
+      lv.forEach(function(l,j){ l.classList.toggle('on',j===cur); [].forEach.call(l.querySelectorAll('a'),function(a){ a.tabIndex=j===cur?0:-1; }); });
+      tabs.forEach(function(t,j){ t.classList.toggle('on',j===cur); });
+      var t=tabs[cur]; bar.style.left=t.offsetLeft+'px'; bar.style.width=(t.offsetWidth-22>0?t.offsetWidth-22:t.offsetWidth)+'px';
+      prev.hidden=cur===0;
+      next.hidden=cur===lv.length-1;
+      next.textContent='Go deeper →';
+      fit();
+    }
+    prev.onclick=function(){go(cur-1);};
+    next.onclick=function(){go(cur+1);};
+    window.addEventListener('resize',function(){ go(cur); });
+    requestAnimationFrame(function(){ go(0); });
+  });
+})();
+</script>
 </body>
 </html>
